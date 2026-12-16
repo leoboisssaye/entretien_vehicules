@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Chaque utilisateur ne peut lire et écrire que ses propres données,
+// rangées sous /utilisateurs/{son uid}/... (véhicules, entretiens, travaux).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /utilisateurs/{uid}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
