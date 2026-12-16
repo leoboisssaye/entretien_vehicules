@@ -16,6 +16,8 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
+      // Enregistrement fait dans src/main.tsx, pour recharger la page dès qu'une nouvelle version est publiée.
+      injectRegister: false,
       includeAssets: ['favicon.png', 'apple-touch-icon.png'],
       manifest: {
         name: 'Entretien véhicules',
