@@ -1,5 +1,6 @@
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth'
 import { useEffect, useState } from 'react'
+import { Vehicules } from './components/Vehicules'
 import { auth, googleProvider } from './firebase'
 
 function App() {
@@ -44,10 +45,7 @@ function App() {
       {user ? (
         <main className="space-y-4">
           <p className="text-sm text-slate-500">Connecté : {user.email}</p>
-          <section className="rounded-xl bg-white p-4 shadow-sm">
-            <h2 className="mb-2 font-semibold">Mes véhicules</h2>
-            <p className="text-sm text-slate-500">Bientôt : la liste des véhicules et leurs prochaines échéances.</p>
-          </section>
+          <Vehicules uid={user.uid} />
         </main>
       ) : (
         <main className="mt-16 text-center">
